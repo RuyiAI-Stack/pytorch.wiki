@@ -2,46 +2,38 @@
 
 # [Propose] how to maintain and use the repo
 
-The repo is forked and needs to be rebased regularly, so we must use riscv-base rather than the main branch
+The repo is forked and needs to be rebased regularly, so we must use riscv rather than the main branch
 
 
 ## For developers
 
 ```
-git checkout -b fix-xxx riscv-base
+git checkout -b riscv fix-1
 # fix
 git commit
 git push
 ```
 
-## For admin
 
-Checkout riscv-base with one specially tag
-```
-git checkout -b riscv-base 70d99e998b4955e0049d13a98d77ae1b14db1f45
+# fix PR conflict
 
-# 70d99e998b4955e0049d13a98d77ae1b14db1f45 v2.11.0
-
-git push origin riscv-base
-```
-then
+Because we use Syncbots to rebase code based on pytorch:main(force push), so if you open PR before syncing, may you will have conflict when you rebase riscv, like:  
 
 ```
-git fetch upstream
-git checkout riscv-base
-git rebase upstream/main
-```
+$ git remote -v
+origin  git@github.com:OERV-RVCI/pytorch.git (fetch)
+origin  git@github.com:OERV-RVCI/pytorch.git (push)
+rv-upstream     git@github.com:RuyiAI-Stack/pytorch.git (fetch)
+rv-upstream     git@github.com:RuyiAI-Stack/pytorch.git (push)
 
-### how to get tag
-```
-git ls-remote https://github.com/pytorch/pytorch.git refs/tags/v2.11*
+git rebase rv-upstream/riscv
 
 ```
 
-# fix conflict
+I suggest you use the method to fix conflict below:
 
 ```
-vimer@ci:~/vimer-work/git/pytorch/fork-ruyi-pytorch$ git status 
+$ git status 
 interactive rebase in progress; onto 3a5cb48e42e
 Last command done (1 command done):
    pick 2023b4cf27f Add RISC-V Blocklist (#1)
@@ -62,10 +54,19 @@ Unmerged paths:
 
 no changes added to commit (use "git add" and/or "git commit -a")
 
-git rebase --abort 
+$ git rebase --abort 
 
-git branch -a
+$ git branch -a
   main
-* test-core-test
+* test-core-test # PR branch
+
+$ git checkout rv-upstream/riscv -b test-core-test-wip
+$ git cherry-pick  bf2bf7c0a0c5cca8 # from test-core-test branch, that is your PR branch
+
+$ git branch -f test-core-test test-core-test-wip # ensure you have all commit from the PR branch
+$ git checkout test-core-test
+$ git push -f origin test-core-test
+
+
 
 ```
