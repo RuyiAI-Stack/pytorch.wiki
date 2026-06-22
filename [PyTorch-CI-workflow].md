@@ -103,4 +103,26 @@ only-binary = :all:
 
 
 # or https://github.com/RuyiRepo/ruyirepo#pypi
+
 ```
+
+# cases failed
+```python
+ "test_ops.py::TestCommonCPU::test_noncontiguous_samples_linalg_lstsq_cpu_complex64",
+    "test_ops.py::TestCommonCPU::test_python_ref__refs_bucketize_cpu_float16",
+    "test_ops.py::TestCommonCPU::test_python_ref__refs_round_cpu_float16",
+    "test_ops.py::TestCommonCPU::test_python_ref_meta__refs_remainder_cpu_uint8",
+    "test_ops.py::TestMathBitsCPU::test_conj_view_linalg_matrix_rank_hermitian_cpu_complex64",
+    "test_ops.py::TestMathBitsCPU::test_conj_view_ormqr_cpu_complex64",
+    "test_ops.py::TestTagsCPU::test_tags_fft_rfftn_cpu_float32",
+    "test_ops_fwd_gradients.py::TestFwdGradientsCPU::test_fn_fwgrad_bwgrad_view_copy_cpu_float64",
+    "test_ops_fwd_gradients.py::TestFwdGradientsCPU::test_forward_mode_AD_masked_var_cpu_complex128",
+    "test_ops_fwd_gradients.py::TestFwdGradientsCPU::test_forward_mode_AD_pca_lowrank_cpu_complex128",
+    "test_ops_fwd_gradients.py::TestFwdGradientsCPU::test_inplace_forward_mode_AD_log_cpu_complex128",
+    "test_ops_gradients.py::TestBwdGradientsCPU::test_fn_grad_linalg_cholesky_cpu_complex128",
+    "test_ops_gradients.py::TestBwdGradientsCPU::test_fn_grad_pca_lowrank_cpu_complex128",
+    "test_ops_gradients.py::TestBwdGradientsCPU::test_fn_grad_svd_lowrank_cpu_complex128",
+    "test_ops_gradients.py::TestBwdGradientsCPU::test_fn_gradgrad_fmod_cpu_float64",
+    "test_ops_gradients.py::TestBwdGradientsCPU::test_fn_gradgrad_pca_lowrank_cpu_complex128"
+```
+
