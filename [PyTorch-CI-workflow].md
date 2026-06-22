@@ -20,6 +20,7 @@ export USE_DISTRIBUTED=0
 export VERBOSE=1
 
 # git clone code
+# ensure the commit id is the same with build phase
 git remote set-url origin git@github.com:RuyiAI-Stack/pytorch.git && \
   git fetch origin  && \
   git checkout origin/riscv -b riscv || git checkout riscv && \
