@@ -20,9 +20,10 @@ export USE_DISTRIBUTED=0
 export VERBOSE=1
 
 # git clone code
-git remote set-url origin https://community-ci.openruyi.cn/pytorch/pytorch.git && \
-  COMMIT=$(git rev-parse HEAD) && \
+git remote set-url origin git@github.com:RuyiAI-Stack/pytorch.git && \
   git fetch origin  && \
+  git checkout origin/riscv -b riscv || git checkout riscv && \
+  COMMIT=$(git rev-parse HEAD) && \
   git checkout $(COMMIT) && \
   git submodule sync --recursive && \
   git submodule update --init --recursive 
@@ -59,11 +60,13 @@ export USE_XNNPACK=0
 export USE_DISTRIBUTED=0
 export VERBOSE=1
 
-git remote set-url origin https://community-ci.openruyi.cn/pytorch/pytorch && \
-git fetch origin  && \
-git checkout ${COMMIT} && \
-git submodule sync --recursive && \
-git submodule update --init --recursive
+git remote set-url origin git@github.com:RuyiAI-Stack/pytorch.git && \
+  git fetch origin  && \
+  git checkout origin/riscv -b riscv || git checkout riscv && \
+  COMMIT=$(git rev-parse HEAD) && \
+  git checkout $(COMMIT) && \
+  git submodule sync --recursive && \
+  git submodule update --init --recursive 
 
 # 
 python3 -m venv /home/jenkins/pip && \
