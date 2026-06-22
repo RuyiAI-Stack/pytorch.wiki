@@ -90,3 +90,17 @@ cd /home/jenkins/pytorch
 ```
 
 # pypi sources
+
+```python
+# refer to:
+
+(pip) jenkins@b366e518dbaf:~/pytorch$ cat ~/.config/pip/pip.conf 
+[global]
+index-url = https://community-ci.openruyi.cn/pypi/riscv64/dev/+simple
+trusted-host = community-ci.openruyi.cn
+timeout = 60
+only-binary = :all:
+
+
+# or https://github.com/RuyiRepo/ruyirepo#pypi
+```
