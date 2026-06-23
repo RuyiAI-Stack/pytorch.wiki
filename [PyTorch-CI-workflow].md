@@ -87,6 +87,7 @@ pip install -r torch.wheel
 cd /home/jenkins/pytorch
     python test/run_test.py 
 # or specially case
+#  python test/test_ops.py TestCommonCPU TestMathBitsCPU -v
 ```
 
 # pypi sources
