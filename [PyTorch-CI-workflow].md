@@ -36,7 +36,7 @@ python3 -m venv pip && \
   #  upgrade
   pip install -U pip setuptools wheel packaging
   pip install -r requirements.txt
-  MAX_JOBS=$(nproc) python setup.py 
+  MAX_JOBS=$(nproc) python setup.py bdist_wheel
 
 # uplaod wheel and was installed to k1 
 ```
