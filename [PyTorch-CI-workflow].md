@@ -23,7 +23,7 @@ export VERBOSE=1
 # ensure the commit id is the same with build phase
 git remote set-url origin https://github.com/RuyiAI-Stack/pytorch.git && \
   git fetch origin  && \
-  git checkout origin/riscv -b riscv || git checkout riscv && \
+  git checkout  -B riscv origin/riscv && \
   COMMIT=$(git rev-parse HEAD) && \
   git checkout $(COMMIT) && \
   git submodule sync --recursive && \
@@ -61,9 +61,9 @@ export USE_XNNPACK=0
 export USE_DISTRIBUTED=0
 export VERBOSE=1
 
-git remote set-url origin git@github.com:RuyiAI-Stack/pytorch.git && \
+git remote set-url origin https://github.com/RuyiAI-Stack/pytorch.git && \
   git fetch origin  && \
-  git checkout origin/riscv -b riscv || git checkout riscv && \
+  git checkout -B riscv  origin/riscv  && \
   COMMIT=$(git rev-parse HEAD) && \
   git checkout $(COMMIT) && \
   git submodule sync --recursive && \
