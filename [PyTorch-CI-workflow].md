@@ -61,11 +61,10 @@ export USE_XNNPACK=0
 export USE_DISTRIBUTED=0
 export VERBOSE=1
 
+# HEAD: 499734baf19cdddf4d607aa53ae7d15ac4435a7
 git remote set-url origin https://github.com/RuyiAI-Stack/pytorch.git && \
   git fetch origin  && \
   git checkout -B riscv  origin/riscv  && \
-  COMMIT=$(git rev-parse HEAD) && \
-  git checkout $(COMMIT) && \
   git submodule sync --recursive && \
   git submodule update --init --recursive 
 
@@ -81,11 +80,18 @@ pip install -U pip setuptools wheel packaging
 #  sed -i 's|mkl-static==2024.2.0|#mkl-static==2024.2.0|g' .ci/docker/requirements-ci.txt && \
 #  sed -i 's|mkl-include==2024.2.0|#mkl-include==2024.2.0|g' .ci/docker/requirements-ci.txt 
 pip install -r .ci/docker/requirements-ci.txt
-pip install -r torch.wheel
+
+# download torch wheel
+# https://community-ci.openruyi.cn/misc/pytorch/pytorch/torch-2.13.0a0%2Bgitc499734-cp313-cp313-linux_riscv64.whl
+pip install -r torch**.wheel
 
 # run test
 cd /home/jenkins/pytorch
     python test/run_test.py 
+
+## only run core test
+python pytorch/test/run_test.py --core -v 2>&1 | tee core-test.log
+
 # or specially case
 #  python test/test_ops.py TestCommonCPU TestMathBitsCPU -v
 ```
