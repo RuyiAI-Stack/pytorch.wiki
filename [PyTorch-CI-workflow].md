@@ -38,7 +38,7 @@ python3 -m venv pip && \
   pip install -r requirements.txt
   MAX_JOBS=$(nproc) python setup.py bdist_wheel
 
-# uplaod wheel and was installed to k1 
+# upload wheel then it was installed on K1 
 ```
 
 # test on K1
@@ -74,7 +74,7 @@ python3 -m venv /home/jenkins/pip && \
 
 pip install -U pip setuptools wheel packaging
 
-# if need
+# 
 # sed -i 's|cuda-bindings|#cuda-bindings|g'  .ci/docker/requirements-ci.txt && \
 #  sed -i 's|mkl==2024.2.0|#mkl==2024.2.0|g' .ci/docker/requirements-ci.txt && \
 #  sed -i 's|mkl-static==2024.2.0|#mkl-static==2024.2.0|g' .ci/docker/requirements-ci.txt && \
@@ -96,7 +96,9 @@ python pytorch/test/run_test.py --core -v 2>&1 | tee core-test.log
 #  python test/test_ops.py TestCommonCPU TestMathBitsCPU -v
 ```
 
-# env
+# env 
+
+## env on 2044
 ```python
 (.venv) jenkins@39abfd3b66a4:~/pytorch-src/pytorch-iscas-ci/scripts$ python collect_env.py 
 Collecting environment information...                
@@ -181,10 +183,74 @@ gcc (Debian 15.3.0-1) 15.3.0
 Copyright (C) 2025 Free Software Foundation, Inc.
 This is free software; see the source for copying conditions.  There is NO
 warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+```
 
+## env on K1
+
+```python
+(pip) jenkins@451af089ee3e:~/pytorch-src/pytorch-iscas-ci/scripts$ python3 collect_env.py 
+Collecting environment information...
+PyTorch version: 2.13.0a0+gitc499734
+Is debug build: False
+CUDA used to build PyTorch: None
+ROCM used to build PyTorch: N/A
+                                                                 
+OS: Debian GNU/Linux 13 (trixie) (riscv64)
+GCC version: (Debian 15.3.0-1) 15.3.0
+Clang version: 19.1.7 (3+b1)
+CMake version: version 3.31.6
+Libc version: glibc-2.41
+
+Python version: 3.13.5 (main, Jun 25 2025, 18:55:22) [GCC 14.2.0] (64-bit runtime)
+Python platform: Linux-6.6.63-cloud-riscv64-with-glibc2.41
+Is CUDA available: False
+CUDA runtime version: No CUDA
+CUDA_MODULE_LOADING set to: N/A
+GPU models and configuration: No CUDA
+Nvidia driver version: No CUDA
+cuDNN version: No CUDA
+Is XPU available: False
+HIP runtime version: N/A
+MIOpen runtime version: N/A
+Is XNNPACK available: False
+Caching allocator config: N/A
+
+CPU:
+Architecture:        riscv64
+Byte Order:          Little Endian
+CPU(s):              8
+On-line CPU(s) list: 0-7
+Model name:          Spacemit(R) X60
+Thread(s) per core:  0
+Core(s) per socket:  0
+Socket(s):           0
+Model name:          spacemit,x60
+CPU family:          0x8000000058000001
+Model:               0x1000000049772200
+Thread(s) per core:  1
+Core(s) per socket:  8
+Socket(s):           1
+CPU(s) scaling MHz:  100%
+CPU max MHz:         1600.0000
+CPU min MHz:         614.4000
+L1d cache:           256 KiB (8 instances)
+L1i cache:           256 KiB (8 instances)
+L2 cache:            1 MiB (2 instances)
+
+Versions of relevant libraries:
+[pip3] mypy==1.16.0
+[pip3] mypy_extensions==1.1.0
+[pip3] numpy==2.1.2
+[pip3] onnx==1.21.0
+[pip3] onnx-ir==0.1.16
+[pip3] onnxscript==0.6.2
+[pip3] optree==0.13.0
+[pip3] torch==2.13.0a0+gitc499734
+[conda] Could not collect                          
 
 
 ```
+
 
 # pypi sources
 
