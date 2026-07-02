@@ -195,14 +195,14 @@ Is debug build: False
 CUDA used to build PyTorch: None
 ROCM used to build PyTorch: N/A
                                                                  
-OS: Debian GNU/Linux 13 (trixie) (riscv64)
+OS: Debian GNU/Linux forky/sid (riscv64)
 GCC version: (Debian 15.3.0-1) 15.3.0
-Clang version: 19.1.7 (3+b1)
+Clang version: 21.1.8 (7+b3)         
 CMake version: version 3.31.6
-Libc version: glibc-2.41
+Libc version: glibc-2.42
 
-Python version: 3.13.5 (main, Jun 25 2025, 18:55:22) [GCC 14.2.0] (64-bit runtime)
-Python platform: Linux-6.6.63-cloud-riscv64-with-glibc2.41
+Python version: 3.13.14 (main, Jun 10 2026, 18:10:12) [GCC 15.2.0] (64-bit runtime)
+Python platform: Linux-6.6.63-cloud-riscv64-with-glibc2.42
 Is CUDA available: False
 CUDA runtime version: No CUDA
 CUDA_MODULE_LOADING set to: N/A
@@ -224,6 +224,7 @@ Model name:          Spacemit(R) X60
 Thread(s) per core:  0
 Core(s) per socket:  0
 Socket(s):           0
+ISA:                 rv64imafdcv ime sscofpmf sstc svinval svnapot svpbmt zba zbb zbc zbs zca zcd zfh zfhmin zicbom zicboz zicntr zicond zicsr zifencei zihintpause zihpm zkt zve32f zve32x zve64d zve64f zve64x zvfh zvfhmin zvkt
 Model name:          spacemit,x60
 CPU family:          0x8000000058000001
 Model:               0x1000000049772200
@@ -246,8 +247,10 @@ Versions of relevant libraries:
 [pip3] onnxscript==0.6.2
 [pip3] optree==0.13.0
 [pip3] torch==2.13.0a0+gitc499734
-[conda] Could not collect                          
+[conda] Could not collect
+              
 
+                                                                                       
 
 ```
 
