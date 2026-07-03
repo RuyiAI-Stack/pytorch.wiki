@@ -24,8 +24,6 @@ export VERBOSE=1
 git remote set-url origin https://github.com/RuyiAI-Stack/pytorch.git && \
   git fetch origin  && \
   git checkout  -B riscv origin/riscv && \
-  COMMIT=$(git rev-parse HEAD) && \
-  git checkout $(COMMIT) && \
   git submodule sync --recursive && \
   git submodule update --init --recursive 
 
