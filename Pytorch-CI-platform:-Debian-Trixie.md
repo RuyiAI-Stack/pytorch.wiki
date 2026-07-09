@@ -82,3 +82,23 @@ Versions of relevant libraries:
 [pip3] torch==2.13.0a0+gitc499734                                
 [conda] Could not collect
 ```
+
+# CI stat
+
+## core test
+```python
+null
+```
+## full test
+
+```python
+   "cpython/v3_13/test_builtin.py::PtyTests::test_input_no_stdout_fileno",                                                                                                                                                                                         
+    "cpython/v3_13/test_enum.py::TestStdLib::test_pydoc",                                                                                                                                                                                                           
+    "cpython/v3_13/test_exceptions.py::ExceptionTests::testSettingException",                                                                                                                                                                                       
+    "inductor/test_compile_worker.py::TestCompileWorker::test_shutdown_terminates_sidecar_worker_pool",                                                                                                                                                             
+    "inductor/test_compile_worker.py::TestCompileWorkerWithTimer::test_shutdown_terminates_sidecar_worker_pool",                                                                                                                                                    
+    "inductor/test_compiled_autograd.py::TestCompiledAutograd::test_accumulate_grad_polyfill_case_1_1",                                                                                                                                                             
+    "inductor/test_compiled_autograd.py::TestCompiledAutograd::test_aot_bwd_gm_runnable",                                                                                                                                                                           
+    "inductor/test_compiled_autograd.py::TestCompiledAutograd::test_autograd_cpp_node_data_dependent_is_traceable_True",          
+    "inductor/test_extension_backend.py::ExtensionBackendTests::test_open_device_registration"              
+```
